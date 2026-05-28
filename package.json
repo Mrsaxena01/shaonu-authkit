@@ -1,6 +1,6 @@
 {
     "name": "shaonu-authkit",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "CLI to scaffold a full Express + MongoDB Auth Service",
     "type": "module",
     "bin": {
@@ -17,6 +17,7 @@
         "cli",
         "scaffold"
     ],
+    "license": "MIT",
     "dependencies": {
         "chalk": "^5.3.0",
         "inquirer": "^9.2.0",
