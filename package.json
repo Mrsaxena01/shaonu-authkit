@@ -3,6 +3,7 @@
     "version": "1.0.4",
     "description": "CLI to scaffold a full Express + MongoDB Auth Service",
     "type": "module",
+    "author": "sonu kumar",
     "bin": {
         "shaonu-authkit": "bin/index.js"
     },
@@ -15,9 +16,20 @@
         "express",
         "mongodb",
         "cli",
-        "scaffold"
+        "scaffold",
+        "jwt",
+        "nodejs",
+        "authentication"
     ],
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/mrsaxena01/shaonu-authkit"
+    },
+    "homepage": "https://github.com/mrsaxena01/shaonu-authkit#readme",
+    "bugs": {
+        "url": "https://github.com/mrsaxena01/shaonu-authkit/issues"
+    },
     "dependencies": {
         "chalk": "^5.3.0",
         "inquirer": "^9.2.0",
