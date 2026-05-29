@@ -1,4 +1,4 @@
-export const resetPasswordEmail = (resetUrl) => `
+export const resetPasswordEmailTemplate = (resetUrl) => `
 <!DOCTYPE html>
 <html>
 <head>

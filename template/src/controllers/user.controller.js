@@ -1,6 +1,9 @@
 import User from '../models/user.model.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+import sendEmail from '../config/email.js';
+import { resetPasswordEmailTemplate } from '../utils/emailTemplates.js';
 
 // Helper function to generate token and cookie options
 const sendTokenCookie = (res, user, statusCode, message) => {
@@ -96,7 +99,7 @@ export const Login = async (req, res) => {
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
-        
+
         if (!isMatch) {
             return res.status(400).json({
                 success: false,
@@ -130,5 +133,113 @@ export const Logout = (req, res) => {
         return res
             .status(500)
             .json({ success: false, message: 'Server error' });
+    }
+};
+
+export const ForgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+        if (!email) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide your email',
+            });
+        }
+
+        const normalizedEmail = email.toLowerCase();
+
+        const user = await User.findOne({ email: normalizedEmail });
+        if (!user) {
+            return res.status(200).json({
+                success: true,
+                message: 'If that email exists, a reset link has been sent',
+            });
+        }
+
+        const resetToken = user.getResetPasswordToken();
+        await user.save({ validateBeforeSave: false });
+
+        const resetUrl = `${process.env.CLIENT_URL}/reset-password/${resetToken}`;
+
+        try {
+            await sendEmail({
+                to: user.email,
+                subject: '🔐 Password Reset Request - AuthKit',
+                html: resetPasswordEmailTemplate(resetUrl),
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: 'If that email exists, a reset link has been sent',
+            });
+        } catch (emailError) {
+            console.error('Email sending error:', emailError);
+            user.resetPasswordToken = null;
+            user.resetPasswordExpire = null;
+            await user.save({ validateBeforeSave: false });
+
+            return res.status(500).json({
+                success: false,
+                message: 'Email could not be sent. Please try again later.',
+            });
+        }
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: 'Server error',
+        });
+    }
+};
+
+export const ResetPassword = async (req, res) => {
+    try {
+        const { token } = req.params;
+        const { newPassword } = req.body;
+
+        if (!newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide a new password',
+            });
+        }
+
+        if (newPassword.length < 6) {
+            return res.status(400).json({
+                success: false,
+                message: 'Password must be at least 6 characters',
+            });
+        }
+
+        const hashedToken = crypto
+            .createHash('sha256')
+            .update(token)
+            .digest('hex');
+
+        const user = await User.findOne({
+            resetPasswordToken: hashedToken,
+            resetPasswordExpire: { $gt: Date.now() },
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: 'Reset token is invalid or has expired',
+            });
+        }
+
+        user.password = await bcrypt.hash(newPassword, 12);
+        user.resetPasswordToken = null;
+        user.resetPasswordExpire = null;
+
+        await user.save();
+
+        return sendTokenCookie(res, user, 200, 'Password reset successful');
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: 'Server error',
+        });
     }
 };
