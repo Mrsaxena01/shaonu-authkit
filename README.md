@@ -8,8 +8,10 @@ Just one command and your auth backend is ready!
 
 ```bash
 npx shaonu-authkit
-```
 
+```
+> ⚠️ This is a CLI tool — do NOT use `npm i shaonu-authkit`
+---
 ## 📋 What It Does
 
 When you run the command, it will ask you:
