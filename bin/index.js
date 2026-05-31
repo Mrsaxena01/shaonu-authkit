@@ -50,6 +50,24 @@ const answers = await inquirer.prompt([
         message: '🚀 Port number:',
         default: '3000',
     },
+    {
+        type: 'input',
+        name: 'emailUser',
+        message: '📧 Gmail address (for sending emails):',
+        default: 'yourgmail@gmail.com',
+    },
+    {
+        type: 'input',
+        name: 'emailPass',
+        message: '🔑 Gmail App Password:',
+        default: 'your-app-password',
+    },
+    {
+        type: 'input',
+        name: 'clientUrl',
+        message: '🌐 Frontend URL (for reset password link):',
+        default: 'http://localhost:5173',
+    },
 ]);
 
 const targetDir = path.join(process.cwd(), answers.projectName);
@@ -83,6 +101,9 @@ MONGO_URL=${answers.mongoUri}
 JWT_SECRET=${answers.jwtSecret}
 JWT_EXPIRES_IN=7d
 NODE_ENV=development
+EMAIL_USER=${answers.emailUser}
+EMAIL_PASS=${answers.emailPass}
+CLIENT_URL=${answers.clientUrl}
 `.trim();
 
     await fs.writeFile(path.join(targetDir, '.env'), envContent);
