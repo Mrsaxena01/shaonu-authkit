@@ -86,6 +86,9 @@ When you run `npx shaonu-authkit`, the CLI wizard guides you through a **3-step 
 ? MongoDB URI: mongodb://localhost:27017/authkit
 ? JWT Secret: your-super-secret-key
 ? Port number: 3000
+? Gmail address: yourgmail@gmail.com
+? Gmail App Password:your-app-password
+?Frontend URL: http://localhost:5173
 ```
 
 ### Step 2️⃣: Automatic Project Generation
@@ -544,7 +547,7 @@ Made with ❤️ by **Shaonu**
 
 - **GitHub:** [@shaonu](https://github.com/mrsaxena01)
 - **NPM:** [shaonu-authkit](https://www.npmjs.com/package/shaonu-authkit)
-- **Website:** [shaonu.dev](https://shaonu.dev)
+- **Website:** [shaonu.dev](https://shaonu.verce.app)
 
 ---
 
